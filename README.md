@@ -2,9 +2,15 @@
 
 Shuffle four copies each of five ranks and deal ten cards to each player. How often will both players play all ten cards and collect exactly ten back, **nine passes in a row**?
 
-**336 of the 305,540,235,000 ordered rank deals do it. No deal completes a tenth consecutive balanced pass.** With one independent, uniformly random shuffle every second, the expected wait for any of the 336 is about 29 years.
+**We found all 336 deals that do it, out of 305,540,235,000 ordered rank deals, and proved by exhaustive computation that nine is the maximum.** With one independent, uniformly random shuffle every second, the expected wait for any of the 336 is about 29 years.
 
 [See all 336 deals](nine-pass-deals.csv) · [Run the verifier](count_nine_pass_deals.py) · [Inspect the exhaustive search](crossing_exhaust.rs)
+
+## What was already known?
+
+Jean-Paul Delahaye and Philippe Mathieu gave the formula for the total number of deals in 1995. Their results file credits Clément Courbet with an exhaustive exploration of the same five-rank game in February 2025 and lists a deal lasting 453 tricks. [1995 paper, box 2](https://www.cristal.univ-lille.fr/~jdelahay/pls/1995/030.pdf#page=2) · [20-card results and Courbet credit](https://github.com/cristal-smac/bataille/blob/8a8d70b95d491eb771e1a45fe005178fe36d04ec/records_C4_naturelle.py#L45-L53)
+
+Our question was how many consecutive passes can end with both hands back at ten cards. In an English- and French-language literature search on November 30, 2026, we found no earlier published report of the nine-pass maximum or the exact count of 336 starting deals. Related work by Tanya Khovanova and Atharva Pathak counted passes through a player's hand in a single-suit game with distinct ranks. [Khovanova and Pathak, *Combinatorial Aspects of the Card Game War*](https://arxiv.org/abs/2202.00473)
 
 ## Play one
 
