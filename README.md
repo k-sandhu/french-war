@@ -8,9 +8,22 @@ Shuffle four copies each of five ranks and deal ten cards to each player. How of
 
 ## What was already known?
 
-Jean-Paul Delahaye and Philippe Mathieu gave the formula for the total number of deals in 1995. Their results file credits Clément Courbet with an exhaustive exploration of the same five-rank game in February 2025 and lists a deal lasting 453 tricks. [1995 paper, box 2](https://www.cristal.univ-lille.fr/~jdelahay/pls/1995/030.pdf#page=2) · [20-card results and Courbet credit](https://github.com/cristal-smac/bataille/blob/8a8d70b95d491eb771e1a45fe005178fe36d04ec/records_C4_naturelle.py#L45-L53)
+Jean-Paul Delahaye and Philippe Mathieu gave the formula for the number of deals in 1995. In February 2025, Clément Courbet published a search of the same five-rank game. His program recorded loops and game lengths. His final log reports zero loops in the run and gives the starting hands for a 453-trick game. [1995 paper, box 2](https://www.cristal.univ-lille.fr/~jdelahay/pls/1995/030.pdf#page=2) · [Courbet's results](https://github.com/legrosbuffle/bataille_cpp/blob/26848b8b6669bc0e34a22134b5e75eb6ab118dcc/results/c4v5.txt#L197-L201) · [Statistics his program recorded](https://github.com/legrosbuffle/bataille_cpp/blob/26848b8b6669bc0e34a22134b5e75eb6ab118dcc/bataille.cc#L202-L218)
 
 Our question was how many consecutive passes can end with both hands back at ten cards. In an English- and French-language literature search on November 30, 2026, we found no earlier published report of the nine-pass maximum or the exact count of 336 starting deals. Related work by Tanya Khovanova and Atharva Pathak counted passes through a player's hand in a single-suit game with distinct ranks. [Khovanova and Pathak, *Combinatorial Aspects of the Card Game War*](https://arxiv.org/abs/2202.00473)
+
+## Same game, two different records
+
+| Starting deal | Consecutive balanced passes from the start | Completed tricks before the game ends |
+| --- | ---: | ---: |
+| Courbet's published 453-trick deal | 1 | 453 |
+| Each of the 336 deals attaining our maximum | 9 | 86 |
+
+In Courbet's deal the first ten paired draws return ten cards to each player. After the next ten, one holds 18 cards and the other holds two. Our 336 deals follow a different path. Up to swapping the players, their 168 distinct starts collapse to three ordered rank positions after one pass, then **a single position after two passes**. From there they all play the same finish.
+
+Courbet's published loop starts with the sorted deck and calls `next_permutation` after each game. Its log ends after the first 152,770,117,500 ordered deals. This prefix omits, for example, every deal where both players start with a 5, even after allowing a player swap. Checking each of our deals' lexicographic indices shows that **all 168 pairs of hands occurred in that prefix** in at least one player order. His published statistics do not record their consecutive balanced passes. Our contribution is the proof that nine is the maximum, the classification of all deals attaining it, and the replay showing where their paths meet. [Courbet's enumeration loop](https://github.com/legrosbuffle/bataille_cpp/blob/26848b8b6669bc0e34a22134b5e75eb6ab118dcc/explore.cc#L24-L45)
+
+Run `python compare_courbet.py` to replay the comparison and check which deals his search visited. It takes Python alone. [Comparison verifier](compare_courbet.py)
 
 ## Play one
 
